@@ -1,6 +1,8 @@
 # XU Wireflow Review
 
-## [▶ Try it without installing (booking page UX)](https://jeongk7998.github.io/wireflow-review/example/pottery-booking.en.html)
+<table>
+<tr><td><a href="https://jeongk7998.github.io/wireflow-review/example/pottery-booking.en.html"><strong>▶ Try it without installing (booking page UX)</strong></a></td></tr>
+</table>
 
 English · [한국어](README.ko.md)
 
