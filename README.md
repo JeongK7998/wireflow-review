@@ -1,5 +1,7 @@
 # XU Wireflow Review
 
+## [▶ Try it without installing (booking page UX)](https://jeongk7998.github.io/wireflow-review/example/pottery-booking.en.html)
+
 English · [한국어](README.ko.md)
 
 This AI skill helps anyone planning an app review its **structure and user flow** before choosing a visual design. It turns your notes or existing screens into a clickable wireflow of simple mock screens connected by arrows. Click through a task to see where each choice leads and spot any missing steps.
