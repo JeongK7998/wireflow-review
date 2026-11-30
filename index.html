@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta property="og:image" content="media/booking-mobile-en.png">
+  <title>XU Wireflow Review</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; color: #24292f; background: white; font: 16px/1.6 system-ui, sans-serif; }
+    main { max-width: 1080px; margin: auto; padding: 24px clamp(16px, 3vw, 32px) 56px; }
+    h1, h2 { line-height: 1.25; }
+    h1 { margin: 0; font-size: 1.8rem; }
+    h2 { margin: 32px 0 12px; font-size: 1.25rem; }
+    p { margin: 8px 0 14px; }
+    figure { margin: 0; }
+    img, video { display: block; width: 100%; height: auto; }
+    img { border: 1px solid #d1d9e0; }
+    figure + figure { margin-top: 28px; }
+    figcaption { margin-top: 8px; }
+    a { color: #1559a1; text-underline-offset: 3px; }
+    summary, button { cursor: pointer; }
+    summary { margin: 8px 0; }
+    textarea { display: block; width: 100%; padding: 8px; font: inherit; }
+    button { margin-top: 6px; padding: 3px 10px; font: inherit; }
+  </style>
+</head>
+<body>
+<main>
+  <h1>XU Wireflow Review</h1>
+  <p>앱을 기획하는 누구나 <strong>화면 구조와 사용자 흐름</strong>을 점검할 수 있는 AI 스킬입니다. 기획 메모나 기존 화면을 바탕으로 단순한 더미 화면들을 화살표로 연결한 와이어플로우를 만듭니다. 시각 디자인을 정하기 전에 버튼을 직접 눌러 보며 화면이 자연스럽게 이어지는지, 빠진 단계는 없는지 확인하세요.</p>
+  <p><a href="example/pottery-booking.ko.html">설치 없이 체험해보기 (예약 페이지 UX)</a> · <a href="example/pottery-booking.en.html" lang="en">Try without installing (booking page UX)</a></p>
+  <p><a href="HOW_TO_USE.md#한국어">사용 방법</a> · <a href="HOW_TO_USE.md#english" lang="en">How to use</a></p>
+  <figure lang="en">
+    <a href="media/booking-mobile-en.png"><img src="media/booking-mobile-en.png" width="1755" height="1815" alt="All 16 mobile screens in five functional groups, with seven numbered arrows tracing class filters, session selection and booking"></a>
+    <figcaption><strong>Mobile · From class search to booking.</strong> Follow the numbered arrows from class filters to booking confirmation. The empty search and failed payment states are visible alongside the selected path.</figcaption>
+  </figure>
+  <figure lang="en">
+    <a href="media/booking-tablet-en.png"><img src="media/booking-tablet-en.png" width="2145" height="1320" loading="lazy" alt="Flow Verification beside connected tablet screens for a confirmed booking, booking list, details, cancellation dialog and cancelled booking"></a>
+    <figcaption><strong>Tablet · Trace the cancellation path.</strong> Trace the route from a confirmed booking to My bookings. Keep booking returns to the details. Confirm cancellation leads to the cancelled state.</figcaption>
+  </figure>
+  <details>
+    <summary>Night Atlas · 도면 점검 시연 영상 보기</summary>
+    <video controls playsinline preload="none" aria-label="Night Atlas에서 메모를 보내고 검증하는 과정">
+      <source src="media/night-atlas.mp4" type="video/mp4">
+      <track kind="captions" src="media/night-atlas.ko.vtt" srclang="ko" label="한국어">
+    </video>
+    <a href="media/night-atlas.ko.vtt">한국어 자막 파일</a>
+  </details>
+  <h2>내 프로젝트에 적용하기</h2>
+  <p id="share-help">프로젝트가 열린 AI 채팅에 전체 배포 키트를 첨부하고 아래 요청을 보내세요.</p>
+  <textarea id="prompt" rows="2" readonly aria-label="AI에 보낼 요청">첨부한 배포 키트의 APPLY.md를 읽고 이 스킬을 내 프로젝트에 적용해줘.</textarea>
+  <button id="copy" type="button">요청 복사</button>
+  <output id="feedback" aria-live="polite"></output>
+  <p><a href="APPLY.md">AI용 적용 안내</a> · <a href="wireflow-review-v0.7.1.zip" download>스킬 ZIP</a> · <a href="example/pottery-booking.md">예제 기획</a> · <a href="README.md">배포 파일 안내</a> · <a href="SHA256SUMS">체크섬</a></p>
+</main>
+<script>
+  const promptBox = document.querySelector('#prompt');
+  const feedback = document.querySelector('#feedback');
+  if (['http:', 'https:'].includes(location.protocol)) {
+    document.querySelector('#share-help').textContent = '프로젝트가 열린 AI 채팅에 아래 요청을 보내세요.';
+    promptBox.value = new URL('APPLY.md', location.href).href + '\n이 스킬을 내 프로젝트에 적용해줘.';
+  }
+  document.querySelector('#copy').addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(promptBox.value);
+      feedback.textContent = '요청을 복사했습니다.';
+    } catch {
+      promptBox.focus();
+      promptBox.select();
+      feedback.textContent = '선택된 요청을 복사하세요.';
+    }
+  });
+</script>
+</body>
+</html>
